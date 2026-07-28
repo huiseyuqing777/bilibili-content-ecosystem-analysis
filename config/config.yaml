@@ -1,0 +1,88 @@
+project:
+  name: "B站内容生态与创作者成长分析"
+  random_seed: 42
+  default_scale: small
+  observation_start: "2024-01-01"
+
+scales:
+  small:
+    creators: 50
+    videos: 1000
+    days: 30
+  medium:
+    creators: 500
+    videos: 10000
+    days: 60
+  large:
+    creators: 2000
+    videos: 50000
+    days: 90
+
+categories:
+  - category_id: 1
+    category_name: 动画
+    parent_category: 内容兴趣
+    view_multiplier: 1.15
+    interaction_multiplier: 1.12
+  - category_id: 2
+    category_name: 游戏
+    parent_category: 内容兴趣
+    view_multiplier: 1.30
+    interaction_multiplier: 1.05
+  - category_id: 3
+    category_name: 知识
+    parent_category: 学习成长
+    view_multiplier: 0.95
+    interaction_multiplier: 1.25
+  - category_id: 4
+    category_name: 生活
+    parent_category: 泛生活
+    view_multiplier: 1.00
+    interaction_multiplier: 1.10
+  - category_id: 5
+    category_name: 音乐
+    parent_category: 内容兴趣
+    view_multiplier: 1.10
+    interaction_multiplier: 1.20
+  - category_id: 6
+    category_name: 科技
+    parent_category: 学习成长
+    view_multiplier: 1.05
+    interaction_multiplier: 1.15
+
+generation:
+  pre_observation_publish_days: 29
+  breakout_probability: 0.02
+  anomaly_rate: 0.002
+  max_duplicate_rows: 50
+  creator_category_loyalty: 0.78
+
+quality_thresholds:
+  max_interaction_to_view_ratio: 1.0
+  allowed_negative_metrics: 0
+  allowed_orphan_keys: 0
+  allowed_cumulative_decreases: 0
+
+database:
+  host_env: MYSQL_HOST
+  port_env: MYSQL_PORT
+  user_env: MYSQL_USER
+  password_env: MYSQL_PASSWORD
+  database_env: MYSQL_DATABASE
+  charset_env: MYSQL_CHARSET
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  outputs: outputs
+
+exports:
+  platform_overview: vw_platform_overview
+  category_performance: vw_category_performance
+  video_lifecycle: vw_video_lifecycle
+  creator_performance: vw_creator_performance
+  creator_cohort: vw_creator_cohort
+  ecosystem_concentration: vw_ecosystem_concentration
+  content_matrix: vw_content_matrix
+  data_quality_report: vw_data_quality_report
+
