@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "category_performance",
+          "nodeLineageTag": "bfbea1d6-504c-4313-933d-6d30f4615ae3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "video_lifecycle",
+          "nodeLineageTag": "cec316da-f4e6-4e5a-bf6d-1a6bae43b28c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 26
+          },
+          "nodeIndex": "creator_cohort",
+          "nodeLineageTag": "0e270e54-d500-4c26-af0d-cc4de5fc8f56",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 0
+          },
+          "nodeIndex": "creator_performance",
+          "nodeLineageTag": "025a4ee2-d4e4-4f85-a89d-2950fea47944",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 26
+          },
+          "nodeIndex": "ecosystem_concentration",
+          "nodeLineageTag": "fdfe926e-6a09-4930-8539-475b4e550524",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 0
+          },
+          "nodeIndex": "content_matrix",
+          "nodeLineageTag": "63a72646-6f7d-4c90-841e-2faf3a1642e8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 62
+          },
+          "nodeIndex": "data_quality_report",
+          "nodeLineageTag": "c8196bdd-5a07-4f95-acd3-009fe7c53d41",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2079.60009765625,
+            "y": 234
+          },
+          "nodeIndex": "platform_overview",
+          "nodeLineageTag": "10f933f6-61fe-4ea5-b154-5668eac5a44e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2093.5999755859375,
+            "y": 0
+          },
+          "nodeIndex": "dim_category_powerbi",
+          "nodeLineageTag": "b2bc923b-9a34-4b3f-a3a4-d73ddf9b26a3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "所有表",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "所有表",
+  "defaultDiagram": "所有表"
+}

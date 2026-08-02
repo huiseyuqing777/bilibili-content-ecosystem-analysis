@@ -1,0 +1,118 @@
+table content_matrix
+	lineageTag: 63a72646-6f7d-4c90-841e-2faf3a1642e8
+
+	measure 视频数量 =
+
+			DISTINCTCOUNT(
+			    'content_matrix'[video_id]
+			)
+		formatString: 0
+		lineageTag: e8c618b5-ecc3-47c8-9fe9-a9ac25350069
+
+	column video_id
+		dataType: string
+		lineageTag: 26b17058-c77d-4fca-842b-997eb4ad5134
+		summarizeBy: none
+		sourceColumn: video_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 4f39345f-fc29-42d3-856a-7fb27bcffc37
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column creator_id
+		dataType: string
+		lineageTag: 52d85f61-91d4-4fce-b599-b60a6eb94cae
+		summarizeBy: none
+		sourceColumn: creator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3304158a-dfa0-4271-9c9d-fa663e639efb
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 5dc0c062-b41f-4d3b-a2ba-f475f6e4bb75
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b246fc7-7d84-4135-97c9-5d4fdd56f807
+		summarizeBy: sum
+		sourceColumn: final_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column comprehensive_interaction_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f435d705-6126-440d-b68f-6dab6a197fb6
+		summarizeBy: sum
+		sourceColumn: comprehensive_interaction_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_percent_rank
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1c611c32-7605-4930-ac55-b6a0c4d618dc
+		summarizeBy: sum
+		sourceColumn: view_percent_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column interaction_percent_rank
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 54f78ad6-3ef7-42e8-a23f-3818a76e60d9
+		summarizeBy: sum
+		sourceColumn: interaction_percent_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_quadrant
+		dataType: string
+		lineageTag: 2b670615-2d5c-4003-9357-fbe9c68bb82d
+		summarizeBy: none
+		sourceColumn: content_quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_view_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 454d773f-6601-4933-9c65-7f540e67eefc
+		summarizeBy: sum
+		sourceColumn: category_view_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition content_matrix = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("C:\YOUR_PATH\bilibili-content-ecosystem-analysis\outputs\content_matrix.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"video_id", type text}, {"title", type text}, {"creator_id", type text}, {"category_id", Int64.Type}, {"category_name", type text}, {"final_views", Int64.Type}, {"comprehensive_interaction_rate", type number}, {"view_percent_rank", type number}, {"interaction_percent_rank", type number}, {"content_quadrant", type text}, {"category_view_rank", Int64.Type}}, "zh-Hans")
+				in
+				  已更改列类型
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table

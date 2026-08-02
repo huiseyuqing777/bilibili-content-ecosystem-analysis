@@ -1,0 +1,33 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["platform_overview","category_performance","video_lifecycle","creator_performance","creator_cohort","ecosystem_concentration","content_matrix","data_quality_report"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table category_performance
+ref table video_lifecycle
+ref table DateTableTemplate_ea888293-0e55-4eb8-9cf9-4aaeee83234a
+ref table LocalDateTable_6ca56387-49e6-4f37-8732-52592b5793be
+ref table LocalDateTable_5dd2a530-88b6-4aad-8b12-2e941ee3c44f
+ref table creator_cohort
+ref table LocalDateTable_4543ff48-31e8-4795-a0ab-4fbb6a039646
+ref table creator_performance
+ref table LocalDateTable_21d6195d-c7a6-4856-81f2-93e6d0b1e955
+ref table ecosystem_concentration
+ref table content_matrix
+ref table data_quality_report
+ref table platform_overview
+ref table LocalDateTable_6cfe9ade-2c07-4a93-965a-4b8e654ef8b1
+ref table LocalDateTable_480d9e21-7cdd-4887-adc6-ca3d73c028e6
+ref table dim_category_powerbi
+
+ref cultureInfo zh-CN

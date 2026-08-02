@@ -16,5 +16,10 @@ outputs/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !outputs/.gitkeep
-!data/sample/*.csv
 
+# Power BI Desktop 生成的本机缓存与用户设置，不应提交到 Git。
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+**/.pbi/unappliedChanges.json
+!data/sample/*.csv

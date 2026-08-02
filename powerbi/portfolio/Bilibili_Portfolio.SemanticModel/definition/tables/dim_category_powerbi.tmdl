@@ -1,0 +1,42 @@
+table dim_category_powerbi
+	lineageTag: b2bc923b-9a34-4b3f-a3a4-d73ddf9b26a3
+
+	column category_id
+		formatString: 0
+		lineageTag: 368baf52-902c-479f-924d-8b50dd9081b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [category_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		lineageTag: 6c8812a5-e499-4d91-855e-9f675fbe739b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [category_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_category
+		lineageTag: bf4ff71c-c34e-4a8a-a4f2-bf8fc5d9e722
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [parent_category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category_powerbi = calculated
+		mode: import
+		source =
+
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        category_performance,
+				        "category_id", category_performance[category_id],
+				        "category_name", category_performance[category_name],
+				        "parent_category", category_performance[parent_category]
+				    )
+				)
+
+	annotation PBI_Id = c763781093594ca7b1755c10eb9e7f58

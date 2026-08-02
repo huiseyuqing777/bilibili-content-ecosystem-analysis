@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "bilibili_analysis_作品集版(最终版本)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3b661f48-2924-4e91-97b0-d6f8f76c45d5"
+  }
+}

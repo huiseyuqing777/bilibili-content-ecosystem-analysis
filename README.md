@@ -11,22 +11,14 @@
 
 ## 项目成果
 
-- [Power BI 可编辑源文件](powerbi/bilibili_analysis.pbix)
-- [Power BI 完整报告 PDF](outputs/B站内容生态与创作者成长分析_PowerBI报告.pdf)
+- [最新版 Power BI 作品集（PBIP）](powerbi/portfolio/Bilibili_Portfolio.pbip)
+- [7 页看板说明与高清预览](powerbi/portfolio/README.md)
 - [仪表盘设计说明](powerbi/dashboard_design.md)
 - [完整项目分析报告](docs/project_report.md)
 
 ### Power BI 仪表盘预览
 
-![平台内容生态总览](outputs/powerbi_pages/01_platform_overview.png)
-
-![分区表现分析](outputs/powerbi_pages/02_category_performance.png)
-
-![视频生命周期分析](outputs/powerbi_pages/03_video_lifecycle.png)
-
-![创作者成长分析](outputs/powerbi_pages/04_creator_growth.png)
-
-![生态集中度分析](outputs/powerbi_pages/05_ecosystem_concentration.png)
+![最新版 Power BI 七页作品集总览](powerbi/portfolio/screenshots/00_gallery.png)
 
 
 ## 核心业务洞察
@@ -89,7 +81,7 @@ bilibili-content-ecosystem-analysis/
 ├─ tests/                          # pytest 可复现性及业务约束测试
 ├─ docs/                           # 设计、字典、分析框架、报告和 SQL 题库
 ├─ outputs/                        # Power BI 直接读取的 UTF-8 BOM CSV
-└─ powerbi/dashboard_design.md     # 五页仪表板方案
+└─ powerbi/                        # 七页 Power BI 作品集、预览图与设计说明
 ```
 
 ## 数据规模
@@ -257,4 +249,3 @@ python -m src.export_analysis_marts
 - HHI 以播放量为份额计算；它衡量集中度，不自动等同于竞争问题。
 
 更多内容见 [数据库设计](docs/database_design.md)、[指标字典](docs/metric_dictionary.md)、[分析框架](docs/analysis_framework.md) 与 [项目报告](docs/project_report.md)。
-

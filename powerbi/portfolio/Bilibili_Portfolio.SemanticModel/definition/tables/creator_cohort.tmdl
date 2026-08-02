@@ -1,0 +1,100 @@
+table creator_cohort
+	lineageTag: 0e270e54-d500-4c26-af0d-cc4de5fc8f56
+
+	measure 同期群人均粉丝增长量 =
+
+			DIVIDE(
+			    SUM('creator_cohort'[cohort_follower_growth]),
+			    SUM('creator_cohort'[active_creator_count])
+			)
+		lineageTag: ea41591b-08b3-42a0-9abd-631306a6ba15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: b735940f-72bd-4aad-b394-8e1c380ed6b1
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation 变体
+			isDefault
+			relationship: 889baa07-1b5c-4bbe-ae37-afc727178fdf
+			defaultHierarchy: LocalDateTable_4543ff48-31e8-4795-a0ab-4fbb6a039646.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column cohort_age_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 26863cc0-3a38-453b-be34-6f1de1bff6e9
+		summarizeBy: sum
+		sourceColumn: cohort_age_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_creator_count
+		dataType: int64
+		formatString: 0
+		lineageTag: aa8827fa-f474-4946-a482-7006aec60cfa
+		summarizeBy: sum
+		sourceColumn: active_creator_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_month_end_followers
+		dataType: double
+		lineageTag: 8de19e13-8016-483c-ae62-2fdef828ea01
+		summarizeBy: sum
+		sourceColumn: average_month_end_followers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cohort_follower_growth
+		dataType: int64
+		formatString: 0
+		lineageTag: d2d690ca-757e-4023-9e65-31be4dced723
+		summarizeBy: sum
+		sourceColumn: cohort_follower_growth
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_video_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 80c1f369-1a97-4f66-8dec-6b38bdbf0091
+		summarizeBy: sum
+		sourceColumn: cohort_video_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_follower_growth_rate
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 009be45a-4d01-419b-907c-92e6ca5b5f05
+		summarizeBy: sum
+		sourceColumn: average_follower_growth_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition creator_cohort = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("C:\YOUR_PATH\bilibili-content-ecosystem-analysis\outputs\creator_cohort.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"cohort_month", type date}, {"cohort_age_month", Int64.Type}, {"active_creator_count", Int64.Type}, {"average_month_end_followers", type number}, {"cohort_follower_growth", Int64.Type}, {"cohort_video_count", Int64.Type}, {"average_follower_growth_rate", Int64.Type}}, "zh-Hans"),
+				    更改的类型 = Table.TransformColumnTypes(已更改列类型,{{"average_follower_growth_rate", type number}})
+				in
+				  更改的类型
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table

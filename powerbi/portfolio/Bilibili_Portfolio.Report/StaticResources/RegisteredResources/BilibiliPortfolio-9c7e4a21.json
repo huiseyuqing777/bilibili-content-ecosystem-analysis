@@ -1,0 +1,49 @@
+{
+  "name": "BilibiliPortfolio-9c7e4a21.json",
+  "dataColors": [
+    "#00AEEC",
+    "#2F75E8",
+    "#FB7299",
+    "#8B5CF6",
+    "#2DCE89",
+    "#FFD166",
+    "#22B8CF",
+    "#9AA7B8"
+  ],
+  "foreground": "#303133",
+  "foregroundNeutralSecondary": "#7A8293",
+  "foregroundNeutralTertiary": "#9AA7B8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F5F7FA",
+  "backgroundNeutral": "#D9E1EC",
+  "tableAccent": "#00AEEC",
+  "good": "#2DCE89",
+  "neutral": "#FFD166",
+  "bad": "#F05B78",
+  "maximum": "#00AEEC",
+  "center": "#FFFFFF",
+  "minimum": "#2F75E8",
+  "null": "#B8C0CC",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Microsoft YaHei UI",
+      "color": "#172033"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Microsoft YaHei UI",
+      "color": "#172033"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Microsoft YaHei UI",
+      "color": "#303133"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Microsoft YaHei UI",
+      "color": "#7A8293"
+    }
+  }
+}
