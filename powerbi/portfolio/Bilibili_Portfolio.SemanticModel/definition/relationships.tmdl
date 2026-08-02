@@ -1,0 +1,68 @@
+relationship ec2d3c46-ecc3-4e14-860c-2ff78ffcfb6e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: video_lifecycle.publish_date
+	toColumn: LocalDateTable_6ca56387-49e6-4f37-8732-52592b5793be.Date
+
+relationship 814e8ae4-7ba9-425b-ad1a-1c4b4c5197ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: video_lifecycle.stat_date
+	toColumn: LocalDateTable_5dd2a530-88b6-4aad-8b12-2e941ee3c44f.Date
+
+relationship AutoDetected_b56f9887-b9e2-461c-9da4-25de579d608a
+	fromColumn: video_lifecycle.category_id
+	toColumn: category_performance.category_id
+
+relationship 889baa07-1b5c-4bbe-ae37-afc727178fdf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: creator_cohort.cohort_month
+	toColumn: LocalDateTable_4543ff48-31e8-4795-a0ab-4fbb6a039646.Date
+
+relationship c958c0b6-2d96-4fc4-8b1f-09db7db94acd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: creator_performance.first_10k_date
+	toColumn: LocalDateTable_21d6195d-c7a6-4856-81f2-93e6d0b1e955.Date
+
+relationship AutoDetected_c807f02e-1444-435b-9b0c-b58e8c27c1e6
+	fromColumn: video_lifecycle.creator_id
+	toColumn: creator_performance.creator_id
+
+relationship AutoDetected_4ddc665c-1be5-4c42-ab00-60696e7da74c
+	isActive: false
+	fromColumn: video_lifecycle.category_name
+	toColumn: ecosystem_concentration.category_name
+
+relationship AutoDetected_1c89f7fc-2c03-460a-9992-ab7f14104974
+	isActive: false
+	fromColumn: video_lifecycle.video_id
+	toColumn: content_matrix.video_id
+
+relationship AutoDetected_a22845ca-8920-4be4-93f9-824a89bed68d
+	fromColumn: content_matrix.creator_id
+	toColumn: creator_performance.creator_id
+
+relationship 9718a8ce-c5ea-4b15-8e2a-3e5807cd1cd7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: platform_overview.earliest_publish_date
+	toColumn: LocalDateTable_6cfe9ade-2c07-4a93-965a-4b8e654ef8b1.Date
+
+relationship 2e6694ee-0998-4088-9c6b-eeed05eeaf7d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: platform_overview.latest_publish_date
+	toColumn: LocalDateTable_480d9e21-7cdd-4887-adc6-ca3d73c028e6.Date
+
+relationship 266bc717-b099-832a-2e72-4b2f28633ec3
+	fromColumn: ecosystem_concentration.category_id
+	toColumn: dim_category_powerbi.category_id
+
+relationship 6d5f60c6-9ed8-656a-6d7e-f7887c4ae37e
+	fromColumn: category_performance.category_id
+	toColumn: dim_category_powerbi.category_id
+
+relationship 61a657d6-3cf6-601d-b637-be21476458e4
+	isActive: false
+	fromColumn: video_lifecycle.category_id
+	toColumn: dim_category_powerbi.category_id
+
+relationship 399f04a7-1288-594d-1c84-9cc7a2fedce0
+	fromColumn: content_matrix.category_id
+	toColumn: dim_category_powerbi.category_id

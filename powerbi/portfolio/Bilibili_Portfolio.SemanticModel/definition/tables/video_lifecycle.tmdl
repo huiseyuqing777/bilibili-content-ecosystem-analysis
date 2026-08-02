@@ -1,0 +1,202 @@
+table video_lifecycle
+	lineageTag: cec316da-f4e6-4e5a-bf6d-1a6bae43b28c
+
+	measure 最终累计互动率 =
+
+			VAR LastObservedDay =
+			    MAX('video_lifecycle'[days_since_publish])
+			RETURN
+			    CALCULATE(
+			        MAX('video_lifecycle'[cumulative_interaction_rate]),
+			        'video_lifecycle'[days_since_publish] = LastObservedDay
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3694341a-2ac5-4940-b8d9-f4832c7aaad0
+
+	measure 50%播放阈值 =
+
+			DIVIDE(
+			    MAX('video_lifecycle'[final_views]),
+			    2
+			)
+		lineageTag: 6d1aa015-9266-4335-86f5-46536070b53e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column video_id
+		dataType: string
+		lineageTag: 541b8b88-3fcb-43fe-9a60-b839227d7cda
+		summarizeBy: none
+		sourceColumn: video_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 08940bbb-194e-4609-bbca-5ed36973ab62
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column creator_id
+		dataType: string
+		lineageTag: 185dffcd-b34c-4198-9c39-af22635303c0
+		summarizeBy: none
+		sourceColumn: creator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 802b9cce-8dba-4c2d-afe8-5271eec2c443
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 603e7ebf-0755-4fcc-9047-4781153689c4
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column publish_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0125face-f3f5-4191-870a-5e8a96744a95
+		summarizeBy: none
+		sourceColumn: publish_date
+
+		variation 变体
+			isDefault
+			relationship: ec2d3c46-ecc3-4e14-860c-2ff78ffcfb6e
+			defaultHierarchy: LocalDateTable_6ca56387-49e6-4f37-8732-52592b5793be.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stat_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b9e57093-9602-47f2-9d99-62f9ebe9cc4b
+		summarizeBy: none
+		sourceColumn: stat_date
+
+		variation 变体
+			isDefault
+			relationship: 814e8ae4-7ba9-425b-ad1a-1c4b4c5197ce
+			defaultHierarchy: LocalDateTable_5dd2a530-88b6-4aad-8b12-2e941ee3c44f.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_since_publish
+		dataType: int64
+		formatString: 0
+		lineageTag: df8779cf-d1b3-4684-88fe-39591fb92e30
+		summarizeBy: sum
+		sourceColumn: days_since_publish
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e9f280f-b1a6-494e-be13-92dfb01aa6f7
+		summarizeBy: sum
+		sourceColumn: daily_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 95790815-c144-4238-aacc-25f846760e73
+		summarizeBy: sum
+		sourceColumn: cumulative_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column views_7d_moving_average
+		dataType: double
+		formatString: 0
+		lineageTag: d1c1ac65-3285-42ea-b567-b184c3b97d28
+		summarizeBy: sum
+		sourceColumn: views_7d_moving_average
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_daily_views
+		dataType: int64
+		formatString: 0
+		lineageTag: d660c01c-6fa2-4c2f-a4fd-44b50a2715e6
+		summarizeBy: sum
+		sourceColumn: previous_daily_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column next_daily_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 44079299-5daa-4bb9-aa6d-f9b6ebfe39e5
+		summarizeBy: sum
+		sourceColumn: next_daily_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e918ac1-93bd-47da-a4d5-16ce54623427
+		summarizeBy: sum
+		sourceColumn: final_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column lifecycle_50_days
+		dataType: int64
+		formatString: 0
+		lineageTag: ea1c2798-ea06-42b3-a76f-92048f976513
+		summarizeBy: sum
+		sourceColumn: lifecycle_50_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_interaction_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d9350be7-9f23-4df5-a499-5968c7942663
+		summarizeBy: sum
+		sourceColumn: cumulative_interaction_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_next_day_rebound
+		dataType: int64
+		formatString: 0
+		lineageTag: e78b1dc2-5906-4201-9965-272f60a2d395
+		summarizeBy: sum
+		sourceColumn: is_next_day_rebound
+
+		annotation SummarizationSetBy = Automatic
+
+	partition video_lifecycle = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("C:\YOUR_PATH\bilibili-content-ecosystem-analysis\outputs\video_lifecycle.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"video_id", type text}, {"title", type text}, {"creator_id", type text}, {"category_id", Int64.Type}, {"category_name", type text}, {"publish_date", type date}, {"stat_date", type date}, {"days_since_publish", Int64.Type}, {"daily_views", Int64.Type}, {"cumulative_views", Int64.Type}, {"views_7d_moving_average", Int64.Type}, {"previous_daily_views", type text}, {"next_daily_views", Int64.Type}, {"final_views", Int64.Type}, {"lifecycle_50_days", Int64.Type}, {"cumulative_interaction_rate", type number}, {"is_next_day_rebound", Int64.Type}}, "zh-Hans"),
+				    更改的类型 = Table.TransformColumnTypes(已更改列类型,{{"stat_date", type date}, {"previous_daily_views", Int64.Type}, {"views_7d_moving_average", type number}})
+				in
+				  更改的类型
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,158 @@
+table platform_overview
+	lineageTag: 10f933f6-61fe-4ea5-b154-5668eac5a44e
+
+	column video_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e01cf20-b294-4a7b-af6b-4e6508d9f26f
+		summarizeBy: sum
+		sourceColumn: video_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column creator_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ccefe12-7513-475e-8ef4-2ea1f2b31942
+		summarizeBy: sum
+		sourceColumn: creator_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b4c0596b-79ae-4141-bead-752b85e4a03f
+		summarizeBy: sum
+		sourceColumn: category_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column earliest_publish_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a034a86-5e41-4981-8d4b-9626ce2a1f5c
+		summarizeBy: none
+		sourceColumn: earliest_publish_date
+
+		variation 变体
+			isDefault
+			relationship: 9718a8ce-c5ea-4b15-8e2a-3e5807cd1cd7
+			defaultHierarchy: LocalDateTable_6cfe9ade-2c07-4a93-965a-4b8e654ef8b1.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column latest_publish_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5471ca1b-afe6-4861-9f9d-83fefe71ab82
+		summarizeBy: none
+		sourceColumn: latest_publish_date
+
+		variation 变体
+			isDefault
+			relationship: 2e6694ee-0998-4088-9c6b-eeed05eeaf7d
+			defaultHierarchy: LocalDateTable_480d9e21-7cdd-4887-adc6-ca3d73c028e6.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 63b51250-7293-4c8e-8894-4a3004b42b5f
+		summarizeBy: sum
+		sourceColumn: total_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_likes
+		dataType: int64
+		formatString: 0
+		lineageTag: e4056528-9e4f-4542-ae5e-ef5e644ebc11
+		summarizeBy: sum
+		sourceColumn: total_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_coins
+		dataType: int64
+		formatString: 0
+		lineageTag: 28b79020-a701-4eb7-9e7a-5fa733850692
+		summarizeBy: sum
+		sourceColumn: total_coins
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_favorites
+		dataType: int64
+		formatString: 0
+		lineageTag: dc43a7b9-8176-4e88-9d1e-e7815310f8c9
+		summarizeBy: sum
+		sourceColumn: total_favorites
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_comments
+		dataType: int64
+		formatString: 0
+		lineageTag: ed83749a-5f0d-4448-8833-a9559543638b
+		summarizeBy: sum
+		sourceColumn: total_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_danmaku
+		dataType: int64
+		formatString: 0
+		lineageTag: daebc688-fc28-4d56-a07e-876ae1c7f2fe
+		summarizeBy: sum
+		sourceColumn: total_danmaku
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_shares
+		dataType: int64
+		formatString: 0
+		lineageTag: c128c03c-5d38-438d-b50a-ee488e06ffb8
+		summarizeBy: sum
+		sourceColumn: total_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_views_per_video
+		dataType: double
+		lineageTag: 89cc275b-2227-4716-9c81-0bf9fa706c9a
+		summarizeBy: sum
+		sourceColumn: average_views_per_video
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column comprehensive_interaction_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 013ab175-fedc-4d5e-a57e-e76e69e1e115
+		summarizeBy: sum
+		sourceColumn: comprehensive_interaction_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition platform_overview = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("C:\YOUR_PATH\bilibili-content-ecosystem-analysis\outputs\platform_overview.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"video_count", Int64.Type}, {"creator_count", Int64.Type}, {"category_count", Int64.Type}, {"earliest_publish_date", type date}, {"latest_publish_date", type date}, {"total_views", Int64.Type}, {"total_likes", Int64.Type}, {"total_coins", Int64.Type}, {"total_favorites", Int64.Type}, {"total_comments", Int64.Type}, {"total_danmaku", Int64.Type}, {"total_shares", Int64.Type}, {"average_views_per_video", type number}, {"comprehensive_interaction_rate", type number}}, "zh-Hans"),
+				    更改的类型 = Table.TransformColumnTypes(已更改列类型,{{"latest_publish_date", type date}, {"earliest_publish_date", type date}, {"video_count", Int64.Type}})
+				in
+				  更改的类型
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table

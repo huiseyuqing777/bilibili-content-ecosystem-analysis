@@ -1,0 +1,176 @@
+table creator_performance
+	lineageTag: 025a4ee2-d4e4-4f85-a89d-2950fea47944
+
+	column creator_id
+		dataType: string
+		lineageTag: 57feb9f9-012e-46fa-a0b6-e6b6178b68f2
+		summarizeBy: none
+		sourceColumn: creator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column creator_name
+		dataType: string
+		lineageTag: cca4798e-2a78-447e-a72d-891e0ef6d79c
+		summarizeBy: none
+		sourceColumn: creator_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ac2569ea-3f51-46f8-9f4d-2d125d9c646c
+		summarizeBy: sum
+		sourceColumn: primary_category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_category_name
+		dataType: string
+		lineageTag: 07a782e2-06f6-4f07-a4a6-3cf810446380
+		summarizeBy: none
+		sourceColumn: primary_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column initial_followers
+		dataType: int64
+		formatString: 0
+		lineageTag: 298acfdb-d71b-49bb-96db-10d823b2d3b1
+		summarizeBy: sum
+		sourceColumn: initial_followers
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_followers
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d0354d6-d7ca-4b20-a496-59f0ad8daee3
+		summarizeBy: sum
+		sourceColumn: latest_followers
+
+		annotation SummarizationSetBy = Automatic
+
+	column follower_growth
+		dataType: int64
+		formatString: 0
+		lineageTag: 334df4e4-7823-4427-bd02-ee1014fac2f2
+		summarizeBy: sum
+		sourceColumn: follower_growth
+
+		annotation SummarizationSetBy = Automatic
+
+	column follower_growth_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 60591c35-19ca-4623-aa33-b54210c684e0
+		summarizeBy: sum
+		sourceColumn: follower_growth_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ac4f089-1785-4159-a2c1-45273bc47f80
+		summarizeBy: sum
+		sourceColumn: video_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_views
+		dataType: int64
+		formatString: 0
+		lineageTag: b3fc3ab1-5dc3-421e-85e6-c2fd7142349d
+		summarizeBy: sum
+		sourceColumn: total_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_views_per_video
+		dataType: double
+		lineageTag: 20626b8d-b7f1-431d-8b8b-fe76b569bafe
+		summarizeBy: sum
+		sourceColumn: average_views_per_video
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monthly_posting_frequency
+		dataType: double
+		lineageTag: a228779c-ab12-490e-836b-caa536e4eac0
+		summarizeBy: sum
+		sourceColumn: monthly_posting_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column breakout_video_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ba9731-6ce6-4f26-8350-f77f5f817169
+		summarizeBy: sum
+		sourceColumn: breakout_video_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column breakout_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 080302ea-c774-497c-816d-dd5d6fa1f8d5
+		summarizeBy: sum
+		sourceColumn: breakout_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_10k_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 517dbf7e-5a75-4892-b1ff-2fac117eabd3
+		summarizeBy: none
+		sourceColumn: first_10k_date
+
+		variation 变体
+			isDefault
+			relationship: c958c0b6-2d96-4fc4-8b1f-09db7db94acd
+			defaultHierarchy: LocalDateTable_21d6195d-c7a6-4856-81f2-93e6d0b1e955.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_to_10k_followers
+		dataType: int64
+		formatString: 0
+		lineageTag: cc5d27e7-f28e-4ca2-9476-f7f961725961
+		summarizeBy: sum
+		sourceColumn: days_to_10k_followers
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform_view_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 420fb93e-c465-45dc-bf80-506c8183bcca
+		summarizeBy: sum
+		sourceColumn: platform_view_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition creator_performance = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("C:\YOUR_PATH\bilibili-content-ecosystem-analysis\outputs\creator_performance.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"creator_id", type text}, {"creator_name", type text}, {"primary_category_id", Int64.Type}, {"primary_category_name", type text}, {"initial_followers", Int64.Type}, {"latest_followers", Int64.Type}, {"follower_growth", Int64.Type}, {"follower_growth_rate", type number}, {"video_count", Int64.Type}, {"total_views", Int64.Type}, {"average_views_per_video", type number}, {"monthly_posting_frequency", type number}, {"breakout_video_count", Int64.Type}, {"breakout_rate", type number}, {"first_10k_date", type date}, {"days_to_10k_followers", Int64.Type}, {"platform_view_rank", Int64.Type}}, "zh-Hans"),
+				    更改的类型 = Table.TransformColumnTypes(已更改列类型,{{"first_10k_date", type date}})
+				in
+				  更改的类型
+
+	annotation PBI_NavigationStepName = 导航
+
+	annotation PBI_ResultType = Table
